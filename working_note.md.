@@ -1,0 +1,11 @@
+# Working Note: Data Science Job Market Analysis
+
+This project analyses a dataset of data science job postings to identify employment trends, geographical distribution, experience requirements, work arrangements and in-demand professional skills.
+
+The merged dataset contains **12,217 job postings and 17 columns**. Initial data-quality assessment identified only one missing value in the job location column and no duplicate records. The missing location was replaced with "Unknown", while the date columns were converted into datetime formats.
+
+Exploratory analysis revealed that Senior Data Engineer was the most frequently advertised job title, with 285 postings. Jobs for Humanity had the highest number of listings among the companies analysed, with 732 postings. New York was the leading job location, with 280 postings.
+
+The analysis also showed that mid-senior positions dominated the dataset, accounting for 10,919 postings. Onsite opportunities were overwhelmingly common, representing 12,188 postings. Regarding professional skills, Python led with 4,801 mentions, followed by SQL with 4,606 and Communication with 2,498.
+
+These findings suggest that programming, database management, analytical thinking and communication are important competencies for data professionals. However, the dataset covers only 12–17 January 2024, so its findings should not be treated as a complete representation of the global job market.
