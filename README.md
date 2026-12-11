@@ -110,7 +110,11 @@ jupyter notebook
 
 ## Live Demo
 
-Coming soon.
+## Live Demo
+
+Explore the deployed interactive dashboard:
+
+[Launch Data Science Job Market Analysis](https://data-science-job-market-analysis-dcd6fgvplsqrpsgwx8uwdy.streamlit.app/).
 
 ## Author
 
