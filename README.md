@@ -2,69 +2,54 @@
 
 ## Project Overview
 
-This project explores data science job postings to identify employment trends, in-demand technical skills, popular job titles, hiring companies, geographical distribution, experience levels and work arrangements.
+This project explores the data science job market using job posting data to identify in-demand technical skills and understand employment trends.
 
-The project uses Python and data analysis techniques to transform raw job-posting data into meaningful insights about the data science employment market.
+The analysis uses Python and data analysis libraries to extract insights that can help job seekers, students and aspiring data professionals understand employer skill requirements.
 
-## Project Objectives
+## Problem Statement
 
-- Identify the most frequently advertised data science job titles.
-- Determine the most active hiring companies.
-- Explore geographical distribution of job opportunities.
-- Analyse job experience levels and work arrangements.
-- Identify the most demanded technical and professional skills.
-- Assess dataset quality and perform data cleaning.
+The data science industry is evolving rapidly, making it difficult for aspiring professionals to identify which technical skills employers demand most.
+
+This project analyses job market data to highlight important skills and provide evidence-based insights into employment trends.
 
 ## Dataset
 
-**Source:** [Kaggle – Data Science Job Postings and Skills](https://www.kaggle.com/datasets/asaniczka/data-science-job-postings-and-skills)
+The project uses three datasets:
 
-The merged dataset contains:
-- 12,217 job postings.
-- 17 columns.
-- Data covering 12–17 January 2024.
-- Job titles, companies, locations, job levels, job types, skills and job summaries.
+- `job_postings.csv` – Job posting information.
+- `job_skills.csv` – Skills associated with job advertisements.
+- `job_summary.csv` – Summary information derived from the dataset.
+
+The first two CSV files are included in this repository. The summary dataset can be regenerated from the analysis.
+
+**Dataset source:** [Insert the original Kaggle dataset URL]
+
+**Dataset licence:** [Insert the verified licence and attribution requirements before publishing.]
 
 ## Tools and Technologies
 
 - Python
-- Google Colab
 - Pandas
 - NumPy
 - Matplotlib
 - Seaborn
-- GitHub
+- Jupyter Notebook
+- Streamlit
 
 ## Methodology
 
-1. Dataset acquisition and extraction.
-2. Data loading and merging using Pandas.
-3. Data quality assessment.
-4. Data cleaning and preprocessing.
-5. Exploratory Data Analysis (EDA).
-6. Data visualization.
-7. Interpretation and documentation of findings.
+1. Dataset collection and extraction.
+2. Data cleaning and preprocessing.
+3. Exploratory Data Analysis (EDA).
+4. Identification of the most demanded skills.
+5. Visualization of job market trends.
+6. Interpretation of findings.
 
 ## Key Findings
 
-### Most Advertised Job Titles
-Senior Data Engineer ranked first with 285 postings, followed by Senior Data Analyst with 163 postings.
+The initial analysis identified the following highly demanded skills:
 
-### Leading Hiring Companies
-Jobs for Humanity recorded the highest number of listings, with 732 postings.
-
-### Job Locations
-New York led with 280 postings, followed by Chicago and London, each with 232 postings.
-
-### Experience Levels
-Mid-senior positions accounted for 10,919 postings, while associate positions accounted for 1,298.
-
-### Work Arrangements
-Onsite jobs dominated with 12,188 postings. Remote and hybrid opportunities were considerably fewer.
-
-### Most Demanded Skills
-
-| Skill | Frequency |
+| Skill | Job postings mentioning skill |
 |---|---:|
 | Python | 4,801 |
 | SQL | 4,606 |
@@ -72,40 +57,72 @@ Onsite jobs dominated with 12,188 postings. Remote and hybrid opportunities were
 | Data Analysis | 2,181 |
 | Machine Learning | 1,966 |
 | AWS | 1,740 |
-| Tableau | 1,685 |
 
-## Data Quality Assessment
+The merged dataset contained 12,217 records.
 
-- Total records: 12,217
-- Total columns: 17
-- Missing values identified: 1
-- Duplicate records: 0
-- Missing job location handled using "Unknown".
-- Date columns converted into datetime formats.
+These figures are from the initial analysis and should be reproduced against the final dataset before publication.
 
-## Project Structure
+## Evaluation
 
-```text
-data-science-job-market-analysis/
-│
-├── README.md
-├── week1_data_foundation (1).ipynb
-├── working_note.md
-└── charts/
-```
+The analysis examines dataset completeness, duplicate records, skill frequencies and consistency of the extracted results.
+
+Initial checks identified:
+- 12,217 merged records.
+- One missing job location.
+- Zero duplicate records.
+- Job posting dates ranging from 12 January 2024 to 17 January 2024.
+
+This is exploratory analysis rather than a predictive machine learning model.
 
 ## Limitations
 
-The dataset covers a short period, 12–17 January 2024. Therefore, the findings represent the available dataset rather than the entire global data science job market.
+- The dataset represents a limited collection of job advertisements.
+- Findings may not represent the entire global employment market.
+- Job advertisements may contain incomplete information.
+- Skill frequency does not necessarily indicate salary or hiring probability.
+- The analysis reflects the period covered by the dataset.
 
-## Conclusion
+## Installation and Usage
 
-The analysis highlights the importance of Python, SQL, data analysis, machine learning and communication skills in data-related employment. It also reveals a strong representation of mid-senior and onsite positions within the dataset.
+Clone the repository:
+
+```bash
+git clone https://github.com/wambuachris38/data-science-job-market-analysis.git
+```
+
+Enter the project folder:
+
+```bash
+cd data-science-job-market-analysis
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Open the notebook:
+
+```bash
+jupyter notebook
+```
+
+## Live Demo
+
+Coming soon.
 
 ## Author
 
-**Christopher Wambua**
+**Christopher Wambua Muendo**
 
-GitHub: [@wambuachris38](https://github.com/wambuachris38)
+Aspiring Data Analyst | Educator-in-Training | Technology Enthusiast
 
-Project: Data Science Job Market Analysis
+[GitHub Profile](https://github.com/wambuachris38)
+
+[LinkedIn Profile](https://www.linkedin.com/in/topher-twenty-0a042b437/)
+
+---
+
+This project was developed as part of my data science learning journey.
+
