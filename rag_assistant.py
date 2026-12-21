@@ -104,7 +104,28 @@ class JobMarketRAG:
 
     def dataset_aggregation_answer(self, question):
         """Return exact full-dataset counts for common ranking questions."""
-        q = question.lower()
+        q = question.lower().strip()
+
+        # Answer dataset-size questions directly from the deduplicated records.
+        total_count_phrases = [
+            "total number of unique job postings",
+            "total number of job postings",
+            "number of unique job postings",
+            "how many unique job postings",
+            "how many job postings",
+            "total number of records",
+            "how many records",
+            "dataset size",
+            "total postings",
+        ]
+        if any(phrase in q for phrase in total_count_phrases):
+            count = len(self.records)
+            return {
+                "answer": f"The dataset contains {count:,} unique job postings.",
+                "sources": [],
+                "answer_type": "dataset_aggregation",
+                "records_counted": count,
+            }
 
         def counts_for(values):
             values = pd.Series(values, dtype="object").dropna().astype(str).str.strip()
