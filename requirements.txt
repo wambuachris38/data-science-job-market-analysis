@@ -9,3 +9,6 @@ streamlit
 sentence-transformers
 faiss-cpu
 openai
+google-genai
+sentence-transformers
+faiss-cpu
