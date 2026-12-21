@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Science Job Market Analysis | Portfolio</title>
+<style>
+:root{--navy:#142b46;--orange:#f28c28;--ink:#263445;--muted:#617184;--paper:#f5f7fa}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+header{background:var(--navy);color:#fff;padding:64px 22px}
+.wrap{max-width:980px;margin:auto;padding:0 20px}
+.eyebrow{color:#ffd19c;text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.12;margin:12px 0}
+header p{max-width:700px;color:#e4ebf2;font-size:1.08rem}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.links a,.button{display:inline-block;padding:10px 15px;border-radius:8px;text-decoration:none;font-weight:700}
+.primary{background:var(--orange);color:#1d2732}.secondary{border:1px solid #b7c6d6;color:#fff}
+main{padding:42px 0 60px}.intro{margin-bottom:26px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #e1e7ee;border-radius:14px;padding:22px;box-shadow:0 4px 18px rgba(20,43,70,.05)}
+.number{color:var(--orange);font-weight:800;font-size:.85rem;letter-spacing:.08em}
+h2{color:var(--navy);margin:8px 0 10px;font-size:1.35rem}
+.card p{color:var(--muted);margin-top:0}
+.card a{color:#145a91;font-weight:700;text-decoration:none}.card a:hover{text-decoration:underline}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:28px 0}
+.metric{background:#fff;border-radius:12px;padding:18px;border:1px solid #e1e7ee}
+.metric strong{display:block;color:var(--navy);font-size:1.65rem}.metric span{color:var(--muted);font-size:.9rem}
+section{margin-top:38px}.resource-list{padding-left:20px}.resource-list a{color:#145a91}
+footer{background:#e9eef4;padding:24px 0;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="eyebrow">Data science portfolio · Week 1–3</div>
+<h1>Data Science Job Market Analysis</h1>
+<p>An end-to-end learning project exploring 12,217 job postings through data cleaning, exploratory analysis, machine learning, semantic search and a deployed Retrieval-Augmented Generation assistant.</p>
+<div class="links">
+<a class="primary" href="https://github.com/wambuachris38/data-science-job-market-analysis">View GitHub repository</a>
+<a class="secondary" href="https://data-science-job-market-analysis-rag.streamlit.app/">Try the RAG assistant</a>
+<a class="secondary" href="https://data-science-job-market-analysis-dcd6fgvplsqrpsgwx8uwdy.streamlit.app/">Open data dashboard</a>
+</div>
+</div>
+</header>
+<main class="wrap">
+<div class="intro">
+<h2>Project journey</h2>
+<p>This project progressed from preparing raw data to extracting job-market insights and building an interactive AI-powered question-answering application.</p>
+</div>
+<div class="metrics">
+<div class="metric"><strong>12,217</strong><span>unique job postings</span></div>
+<div class="metric"><strong>17</strong><span>merged dataset columns</span></div>
+<div class="metric"><strong>384</strong><span>embedding dimensions</span></div>
+<div class="metric"><strong>15/15</strong><span>RAG evaluation questions passed after fixes</span></div>
+</div>
+<div class="grid">
+<article class="card">
+<div class="number">WRITE-UP 01</div>
+<h2>From Raw Data to Clean Data</h2>
+<p>How the job-postings and skills datasets were inspected, merged, cleaned and validated to prepare a reliable analysis dataset.</p>
+<a href="https://github.com/wambuachris38/data-science-job-market-analysis/blob/main/week1_data_foundation%20(2).ipynb">View Week 1 notebook →</a>
+</article>
+<article class="card">
+<div class="number">WRITE-UP 02</div>
+<h2>Insight and Model</h2>
+<p>Exploratory findings on skills, roles, countries and work arrangements, followed by an imbalanced-classification experiment using TF-IDF and LinearSVC.</p>
+<a href="https://github.com/wambuachris38/data-science-job-market-analysis">Explore project notebooks and analysis →</a>
+</article>
+<article class="card">
+<div class="number">WRITE-UP 03</div>
+<h2>Retrieval and RAG</h2>
+<p>How embeddings, FAISS retrieval, Gemini and Streamlit were combined to build and evaluate a natural-language assistant for job-market questions.</p>
+<a href="https://github.com/wambuachris38/data-science-job-market-analysis/blob/main/notebooks/week3_rag_assistant.ipynb">View Week 3 RAG notebook →</a>
+</article>
+</div>
+<section>
+<h2>Selected findings</h2>
+<ul class="resource-list">
+<li>Python appeared in 4,801 postings and SQL in 4,606.</li>
+<li>The United States accounted for 10,291 postings in this dataset.</li>
+<li>Onsite roles accounted for 12,188 postings; remote roles accounted for 18.</li>
+<li>LinearSVC achieved 0.7406 balanced accuracy and 0.6851 macro F1-score.</li>
+<li>The RAG assistant passed all 15 questions in the final evaluation; this result applies only to the tested questions.</li>
+</ul>
+</section>
+<section>
+<h2>Tools and technologies</h2>
+<p>Python · Pandas · NumPy · scikit-learn · TF-IDF · FAISS · text embeddings · Google Gemini · Streamlit · GitHub</p>
+</section>
+<section>
+<h2>About the project author</h2>
+<p>Christopher Wambua Muendo — aspiring data analyst, educator-in-training and technology enthusiast.</p>
+<p><a href="https://github.com/wambuachris38">GitHub profile</a> · <a href="https://www.linkedin.com/in/topher-twenty-0a042b437/">LinkedIn profile</a></p>
+</section>
+</main>
+<footer><div class="wrap">Built as part of a data science learning project. Dataset findings reflect the available job-posting sample and its January 2024 coverage.</div></footer>
+</body>
+</html>
