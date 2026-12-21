@@ -1,1 +1,1 @@
-pandas\nnumpy\nstreamlit\nsentence-transformers\nfaiss-cpu\nopenai\n
+pandas\nnumpy\nstreamlit\nsentence-transformers\nfaiss-cpu\ngoogle-genai\n
