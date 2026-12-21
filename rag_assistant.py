@@ -102,7 +102,55 @@ class JobMarketRAG:
             ))
         return results
 
+    def dataset_aggregation_answer(self, question):
+        """Return exact full-dataset counts for common ranking questions."""
+        q = question.lower()
+
+        def counts_for(values):
+            values = pd.Series(values, dtype="object").dropna().astype(str).str.strip()
+            values = values[~values.str.lower().isin(["", "unknown", "nan", "none"])]
+            return values.value_counts()
+
+        if any(w in q for w in ["skill", "technology", "technologies", "tool", "programming language"]):
+            values = []
+            for record in self.records:
+                values.extend(x.strip() for x in str(record.get("skills", "")).split(",") if x.strip())
+            label, counts = "skills", counts_for(values)
+        elif any(w in q for w in ["company", "companies", "employer", "organization", "organisation", "firm"]):
+            label, counts = "companies", counts_for(r.get("company") for r in self.records)
+        elif "country" in q or "countries" in q:
+            label, counts = "countries", counts_for(r.get("country") for r in self.records)
+        elif any(w in q for w in ["location", "city", "where"]):
+            label, counts = "locations", counts_for(r.get("location") for r in self.records)
+        elif any(w in q for w in ["job title", "titles", "position", "role"]):
+            label, counts = "job titles", counts_for(r.get("title") for r in self.records)
+        elif any(w in q for w in ["experience level", "seniority", "job level"]):
+            label, counts = "experience levels", counts_for(r.get("level") for r in self.records)
+        elif any(w in q for w in ["work arrangement", "job type", "remote", "onsite", "on-site", "hybrid"]):
+            label, counts = "work arrangements", counts_for(r.get("job_type") for r in self.records)
+        else:
+            return None
+
+        if counts.empty:
+            answer = f"No usable {label} values were found."
+        else:
+            answer = f"Across all {len(self.records):,} unique job postings, the most frequent {label} are:\n"
+            answer += "\n".join(f"- {name}: {int(count):,}" for name, count in counts.head(10).items())
+            answer += "\n\nThese are full-dataset counts, not top-k retrieval examples."
+
+        return {
+            "answer": answer,
+            "sources": [],
+            "answer_type": "dataset_aggregation",
+            "records_counted": len(self.records),
+        }
+
     def answer(self, question, top_k=5, api_key=None):
+        if not question or not question.strip():
+            raise ValueError("Question cannot be empty.")
+        aggregate = self.dataset_aggregation_answer(question)
+        if aggregate is not None:
+            return aggregate
         key = api_key or os.getenv("GEMINI_API_KEY")
         if not key:
             raise RuntimeError("Set GEMINI_API_KEY in your environment or Streamlit secrets.")
