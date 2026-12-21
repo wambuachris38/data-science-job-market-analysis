@@ -11,7 +11,7 @@ from sentence_transformers import SentenceTransformer
 POSTINGS_FILE = os.getenv("JOB_POSTINGS_FILE", "job_postings (1).csv")
 SKILLS_FILE = os.getenv("JOB_SKILLS_FILE", "job_skills (1).csv")
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
-CHAT_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+CHAT_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 
 
 @dataclass
@@ -103,9 +103,9 @@ class JobMarketRAG:
         return results
 
     def answer(self, question, top_k=5, api_key=None):
-        key = api_key or os.getenv("OPENAI_API_KEY")
+        key = api_key or os.getenv("GROQ_API_KEY")
         if not key:
-            raise RuntimeError("Set OPENAI_API_KEY in your environment or Streamlit secrets.")
+            raise RuntimeError("Set GROQ_API_KEY in your environment or Streamlit secrets.")
         sources = self.retrieve(question, top_k)
         if not sources:
             return {"answer": "No relevant postings were retrieved.", "sources": []}
@@ -113,7 +113,7 @@ class JobMarketRAG:
         context = "\n\n".join(
             f"[{s.citation}] Similarity={s.score:.3f}\n{s.text}" for s in sources
         )
-        client = OpenAI(api_key=key)
+        client = OpenAI(api_key=key, base_url="https://api.groq.com/openai/v1")
         response = client.chat.completions.create(
             model=CHAT_MODEL,
             temperature=0.1,
