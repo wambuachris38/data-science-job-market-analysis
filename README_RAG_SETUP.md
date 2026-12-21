@@ -18,12 +18,12 @@ Use the repository root (where `job_postings (1).csv` and `job_skills (1).csv` l
 pip install -r requirements-rag.txt
 ```
 
-Set your Groq API key as an environment variable. Do not put it in source code,
+Set your Gemini API key as an environment variable. Do not put it in source code,
 notebooks, GitHub commits, or screenshots.
 
 PowerShell:
 ```powershell
-$env:GROQ_API_KEY="YOUR_KEY"
+$env:GEMINI_API_KEY="YOUR_KEY"
 ```
 
 Run the assistant:
@@ -37,7 +37,7 @@ python run_evaluation.py
 ```
 
 The first run downloads the Sentence Transformers embedding model. FAISS builds
-an in-memory index from the CSV files. The Groq API key is used only for answer
+an in-memory index from the CSV files. The Gemini API key is used only for answer
 generation.
 
 ## Evaluation protocol
@@ -51,5 +51,5 @@ affected test(s), and document before/after evidence in the Week 3 write-up.
 - Similarity retrieval is not a substitute for exact database aggregation.
 - A top-k sample cannot support whole-dataset counts.
 - The assistant depends on the quality and coverage of the supplied postings.
-- LLM answers require an Groq API key and may incur API charges.
+- LLM answers require an Gemini API key and may incur API charges.
 - The FAISS index is rebuilt at app startup and is not persisted to disk.
