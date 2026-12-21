@@ -158,6 +158,35 @@ class JobMarketRAG:
                             "records_counted": count,
                         }
 
+        # Exact counts for a named company (for example, "from Jobs for Humanity").
+        # This must run before the generic retrieval fallback so a specific company
+        # count is calculated across every deduplicated posting.
+        if asks_for_count:
+            normalized_question = " ".join(
+                "".join(ch.lower() if ch.isalnum() else " " for ch in q).split()
+            )
+            company_matches = []
+            for record in self.records:
+                company = str(record.get("company", "")).strip()
+                normalized_company = " ".join(
+                    "".join(ch.lower() if ch.isalnum() else " " for ch in company).split()
+                )
+                if normalized_company and normalized_company in normalized_question:
+                    company_matches.append(company)
+            if company_matches:
+                target_company = max(company_matches, key=len)
+                count = sum(
+                    1 for record in self.records
+                    if str(record.get("company", "")).strip().casefold()
+                    == target_company.casefold()
+                )
+                return {
+                    "answer": f"There are {count:,} job postings from {target_company}.",
+                    "sources": [],
+                    "answer_type": "dataset_aggregation",
+                    "records_counted": count,
+                }
+
         def counts_for(values):
             values = pd.Series(values, dtype="object").dropna().astype(str).str.strip()
             values = values[~values.str.lower().isin(["", "unknown", "nan", "none"])]
