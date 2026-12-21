@@ -5,7 +5,7 @@ from rag_assistant import JobMarketRAG
 st.set_page_config(page_title="Job Market RAG Assistant", page_icon="🔎", layout="wide")
 st.title("🔎 Data Science Job Market — RAG Assistant")
 st.write("Ask questions about the job postings. Answers use retrieved records and cite their original postings.")
-st.caption("RAG build: country-count routing fix")
+st.caption("RAG build: company-count fix daadd986")
 
 api_key = os.getenv("GEMINI_API_KEY")
 if not api_key and "GEMINI_API_KEY" in st.secrets:
