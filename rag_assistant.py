@@ -112,13 +112,16 @@ class JobMarketRAG:
             "total number of job postings",
             "number of unique job postings",
             "how many unique job postings",
-            "how many job postings",
             "total number of records",
             "how many records",
             "dataset size",
             "total postings",
         ]
-        if any(phrase in q for phrase in total_count_phrases):
+        # Treat the unqualified wording as a dataset-size question only when it
+        # does not ask about a specific country, company, role, or other subset.
+        if q.strip(" ?.!") == "how many job postings" or any(
+            phrase in q for phrase in total_count_phrases
+        ):
             count = len(self.records)
             return {
                 "answer": f"The dataset contains {count:,} unique job postings.",
@@ -126,6 +129,34 @@ class JobMarketRAG:
                 "answer_type": "dataset_aggregation",
                 "records_counted": count,
             }
+
+        # Exact counts for common country-specific questions.
+        country_aliases = {
+            "united states": {"united states", "us", "usa", "u.s.", "u.s.a."},
+            "united kingdom": {"united kingdom", "uk", "u.k.", "great britain"},
+            "canada": {"canada"},
+            "australia": {"australia"},
+        }
+        asks_for_count = any(term in q for term in ("how many", "number of", "count"))
+        if asks_for_count:
+            for country_name, aliases in country_aliases.items():
+                if country_name in q or any(alias in q for alias in aliases):
+                    matched = [
+                        r for r in self.records
+                        if str(r.get("country", "")).strip().lower() in aliases
+                    ]
+                    if matched:
+                        display_name = {
+                            "united states": "the United States",
+                            "united kingdom": "the United Kingdom",
+                        }.get(country_name, country_name.title())
+                        count = len(matched)
+                        return {
+                            "answer": f"There are {count:,} job postings from {display_name}.",
+                            "sources": [],
+                            "answer_type": "dataset_aggregation",
+                            "records_counted": count,
+                        }
 
         def counts_for(values):
             values = pd.Series(values, dtype="object").dropna().astype(str).str.strip()
