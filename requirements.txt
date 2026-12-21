@@ -6,3 +6,6 @@ seaborn
 jupyter
 notebook
 streamlit
+sentence-transformers
+faiss-cpu
+openai
