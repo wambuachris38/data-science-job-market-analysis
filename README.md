@@ -1,5 +1,12 @@
 # Data Science Job Market Analysis
 
+## Project Links
+
+- **Project portfolio:** https://wambuachris38.github.io/data-science-job-market-analysis/
+- **Interactive dashboard:** https://data-science-job-market-analysis-dcd6fgvplsqrpsgwx8uwdy.streamlit.app/
+- **Live RAG assistant:** https://data-science-job-market-analysis-rag.streamlit.app/
+- **Source code and notebooks:** https://github.com/wambuachris38/data-science-job-market-analysis
+
 ## Project Overview
 
 This project explores the data science job market using job posting data to identify in-demand technical skills and understand employment trends.
@@ -18,9 +25,8 @@ The project uses three datasets:
 
 - `job_postings.csv` – Job posting information.
 - `job_skills.csv` – Skills associated with job advertisements.
-- `job_summary.csv` – Summary information derived from the dataset.
 
-The first two CSV files are included in this repository. The summary dataset can be regenerated from the analysis.
+The project uses the job postings and skills datasets. A separate `job_summary.csv` was not available during the project and was not used in the analysis.
 
 **Dataset source:** [Insert the original Kaggle dataset URL]
 
@@ -72,7 +78,7 @@ Initial checks identified:
 - Zero duplicate records.
 - Job posting dates ranging from 12 January 2024 to 17 January 2024.
 
-This is exploratory analysis rather than a predictive machine learning model.
+The project also includes a job-level classification experiment. A LinearSVC model achieved 0.8482 accuracy, 0.7406 balanced accuracy and 0.6851 macro F1 on the evaluated split. The dataset is imbalanced, so accuracy alone is not sufficient to judge performance.
 
 ## Limitations
 
@@ -108,9 +114,8 @@ Open the notebook:
 jupyter notebook
 ```
 
-## Live Demo
+## Live Dashboard
 
-## Live Demo
 
 Explore the deployed interactive dashboard:
 
