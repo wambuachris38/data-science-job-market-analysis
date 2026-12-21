@@ -6,11 +6,11 @@ st.set_page_config(page_title="Job Market RAG Assistant", page_icon="🔎", layo
 st.title("🔎 Data Science Job Market — RAG Assistant")
 st.write("Ask questions about the job postings. Answers use retrieved records and cite their original postings.")
 
-api_key = os.getenv("GROQ_API_KEY")
-if not api_key and "GROQ_API_KEY" in st.secrets:
-    api_key = st.secrets["GROQ_API_KEY"]
+api_key = os.getenv("GEMINI_API_KEY")
+if not api_key and "GEMINI_API_KEY" in st.secrets:
+    api_key = st.secrets["GEMINI_API_KEY"]
 if not api_key:
-    st.warning("Add GROQ_API_KEY to your environment or Streamlit secrets to enable generated answers.")
+    st.warning("Add GEMINI_API_KEY to your environment or Streamlit secrets to enable generated answers.")
 
 @st.cache_resource(show_spinner="Loading postings and building the FAISS index…")
 def load_rag():
