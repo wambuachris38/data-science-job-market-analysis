@@ -5,7 +5,7 @@ from rag_assistant import JobMarketRAG
 st.set_page_config(page_title="Job Market RAG Assistant", page_icon="🔎", layout="wide")
 st.title("🔎 Data Science Job Market — RAG Assistant")
 st.write("Ask questions about the job postings. Answers use retrieved records and cite their original postings.")
-st.caption("RAG build: dataset-count fix v2")
+st.caption("RAG build: country-count routing fix")
 
 api_key = os.getenv("GEMINI_API_KEY")
 if not api_key and "GEMINI_API_KEY" in st.secrets:
@@ -30,28 +30,7 @@ top_k = st.slider("Postings to retrieve", 3, 10, 5)
 if st.button("Ask", type="primary", disabled=not question.strip() or not api_key):
     with st.spinner("Retrieving evidence and generating answer…"):
         try:
-            q = question.lower().strip()
-            total_count_terms = (
-                "total number of unique job postings",
-                "total number of job postings",
-                "number of unique job postings",
-                "how many unique job postings",
-                "how many job postings",
-                "total number of records",
-                "how many records",
-                "dataset size",
-                "total postings",
-            )
-            if any(term in q for term in total_count_terms):
-                count = len(rag.records)
-                result = {
-                    "answer": f"The dataset contains {count:,} unique job postings.",
-                    "sources": [],
-                    "answer_type": "dataset_aggregation",
-                    "records_counted": count,
-                }
-            else:
-                result = rag.answer(question, top_k=top_k, api_key=api_key)
+            result = rag.answer(question, top_k=top_k, api_key=api_key)
             st.subheader("Answer")
             st.markdown(result["answer"])
             st.subheader("Source postings")
