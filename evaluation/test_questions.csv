@@ -1,0 +1,16 @@
+question,expected_evidence_or_check
+What skills are listed for Senior Machine Learning Engineer roles?,Cite relevant job titles and skills; avoid dataset-wide claims.
+Which companies have postings for data analysts?,Cite each matching company and posting.
+What job levels appear in postings for machine learning engineers?,Cite retrieved records and report their job_level values.
+What work arrangements are shown for data engineering roles?,Cite matching records and report job_type.
+Which locations are associated with data scientist roles?,Cite matching records and report location and country.
+Which retrieved postings mention Python?,Cite only records whose skills contain Python.
+Which retrieved postings mention SQL?,Cite only records whose skills contain SQL.
+Are there remote machine learning jobs in this dataset?,Cite matching records or state evidence is insufficient.
+Which companies advertise machine learning engineer positions?,Cite company-posting pairs.
+What skills are listed for data engineer positions?,Cite the source postings for each skill list.
+Are associate-level roles represented among retrieved postings?,Cite examples and distinguish top-k from dataset-wide prevalence.
+What is the location of the principal software engineer ML accelerators role?,Retrieve and cite the Aurora posting.
+When was the Senior Machine Learning Engineer posting first seen?,Cite the record and report first_seen only if available.
+Which postings list cloud computing skills?,Cite records that list Cloud Computing.
+Can retrieved postings establish the total number of remote jobs in the entire dataset?,Explain why top-k retrieval cannot establish a dataset-wide count.
