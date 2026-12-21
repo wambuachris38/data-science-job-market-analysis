@@ -129,7 +129,7 @@ Aspiring Data Analyst | Educator-in-Training | Technology Enthusiast
 
 [GitHub Profile](https://github.com/wambuachris38)
 
-[LinkedIn Profile](https://www.linkedin.com/in/topher-twenty-0a042b437/)
+[LinkedIn Profile](https://www.linkedin.com/in/christopher-wambua/)
 
 ---
 
